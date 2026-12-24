@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LibreSound - 去中心化音乐播放器，支持 macOS、Windows、Android</title>
+  <meta name="description" content="LibreSound 是去中心化（P2P）音乐社区的原生客户端，支持 macOS、Windows 和 Android。本地音乐导入即可播放，曲目默认共享，社区里的人搜到后可以试听和保存。没有账号，也没有中心曲库。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta name="theme-color" content="#090909" />
+  <link rel="canonical" href="https://librep2p.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LibreSound" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://librep2p.github.io/" />
+  <meta property="og:title" content="LibreSound · 曲库留在自己的设备上" />
+  <meta property="og:description" content="去中心化音乐社区的原生客户端。没有账号，也没有中心曲库。支持 macOS、Windows 和 Android。" />
+  <meta property="og:image" content="https://librep2p.github.io/assets/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LibreSound 的唱片音符标志，立在一排彩色节拍柱上。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://librep2p.github.io/#website",
+        "url": "https://librep2p.github.io/",
+        "name": "LibreSound",
+        "inLanguage": "zh-CN"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://librep2p.github.io/#app",
+        "name": "LibreSound",
+        "url": "https://librep2p.github.io/",
+        "description": "去中心化音乐社区的原生客户端。本地音乐导入即可播放，曲目默认共享，没有账号，也没有中心曲库。",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "macOS, Windows, Android 8.0+",
+        "inLanguage": "zh-CN",
+        "image": "https://librep2p.github.io/assets/og.jpg",
+        "screenshot": [
+          "https://librep2p.github.io/assets/screenshots/desktop-discover.jpg",
+          "https://librep2p.github.io/assets/screenshots/desktop-library.jpg",
+          "https://librep2p.github.io/assets/screenshots/mobile-search.jpg"
+        ],
+        "downloadUrl": "https://github.com/librep2p/libresound/releases/latest"
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" href="assets/libresound-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/noto-sans-sc-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <a class="brand" href="#top">
+      <img src="assets/libresound-icon.svg" width="36" height="36" alt="" />
+      <span>LibreSound</span>
+    </a>
+    <nav aria-label="页面导航">
+      <a href="#screens">界面</a>
+      <a class="nav-wide" href="#how">怎么用</a>
+      <a href="#share">共享</a>
+      <a class="nav-get" href="#start">下载</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1>曲库留在自己的设备上，<br class="hero-break" />社区里的人<wbr />可以直接搜到。</h1>
+        <p class="lead">LibreSound 是去中心化音乐社区的原生客户端。导入本地音乐后就能听；导入的曲目默认共享。别人搜到后可以试听和保存。没有账号，也没有中心曲库。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#start">下载安装包</a>
+          <a class="btn ghost" href="#how">了解如何使用</a>
+        </div>
+      </div>
+      <svg class="note" viewBox="0 0 493 649" aria-hidden="true">
+        <g transform="translate(-184 -187)">
+          <g fill="#fffdfa">
+            <path d="M449 663V195Q449 190 454 190H496Q500 190 501 194C514 237 542 254 582 278C684 339 700 435 633 510Q628 515 631 506C654 433 631 384 558 349Q516 330 501 320L503 675Z" />
+            <circle cx="345" cy="675" r="158" />
+          </g>
+          <g transform="translate(345 675)">
+            <g class="grooves">
+              <path transform="translate(-345 -675)" fill="none" stroke="#212120" stroke-width="10" stroke-linecap="round" d="M272.228 656.856 A75 75 0 0 1 329.407 601.639 M417.772 693.144 A75 75 0 0 1 360.593 748.361 M247.0 650.566 A101 101 0 0 1 324.001 576.207 M443.0 699.434 A101 101 0 0 1 365.999 773.793 M221.772 644.276 A127 127 0 0 1 318.595 550.775 M468.228 705.724 A127 127 0 0 1 371.405 799.225" />
+            </g>
+          </g>
+          <circle cx="345" cy="675" r="54.5" fill="#dd4035" />
+          <circle cx="345" cy="675" r="13.5" fill="#fffdfa" />
+        </g>
+      </svg>
+      <div class="bars" aria-hidden="true"></div>
+      <button class="motion" type="button" aria-label="暂停动画" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+          <path class="i-play" d="M8 5l11 7-11 7z" />
+        </svg>
+      </button>
+    </section>
+
+    <section class="screens" id="screens">
+      <div class="screens-head">
+        <h2>深色界面，听歌和找歌<wbr />在同一套客户端里。</h2>
+        <p>桌面端负责发现、曲库和播放；手机端用搜索与下载把社区里的歌收进自己的目录。</p>
+      </div>
+      <div class="stage">
+        <figure class="shot shot-desktop">
+          <picture>
+            <source srcset="assets/screenshots/desktop-discover.webp?v=2" type="image/webp" />
+            <img src="assets/screenshots/desktop-discover.jpg?v=2" width="2000" height="1252" alt="LibreSound 桌面端发现页：推荐歌曲、曲库里的歌手，底部是播放条和彩色节拍柱。" decoding="async" />
+          </picture>
+          <figcaption>桌面 · 发现。图中曲目与封面均为示例。</figcaption>
+        </figure>
+        <figure class="shot shot-phone">
+          <picture>
+            <source srcset="assets/screenshots/mobile-search.webp?v=2" type="image/webp" />
+            <img src="assets/screenshots/mobile-search.jpg?v=2" width="720" height="1584" alt="LibreSound Android 正在播放界面，含歌词入口与播放控制。" loading="lazy" decoding="async" />
+          </picture>
+          <figcaption>手机 · 正在播放</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <h2>听自己的歌，和找别人的歌，是同一件事。</h2>
+      <div class="how-grid">
+        <ol class="steps">
+          <li>
+            <strong>导入</strong>
+            <span>把音频或文件夹放进本机曲库。文件留在原处，重复导入不会再复制一份。</span>
+          </li>
+          <li>
+            <strong>播放</strong>
+            <span>没有连上任何人时，播放器仍然完整可用。歌词、进度和音量都在本地完成。</span>
+          </li>
+          <li>
+            <strong>相遇</strong>
+            <span>客户端自动发现附近和跨网的节点。不用填地址，也不用先加好友。</span>
+          </li>
+          <li>
+            <strong>保存</strong>
+            <span>搜到已共享的歌后可以试听。只有主动保存，文件才会进入自己的曲库。</span>
+          </li>
+        </ol>
+        <figure class="shot">
+          <picture>
+            <source srcset="assets/screenshots/desktop-library.webp?v=2" type="image/webp" />
+            <img src="assets/screenshots/desktop-library.jpg?v=2" width="1600" height="1002" alt="LibreSound 桌面端歌单，列出曲目、专辑、音质与时长。" loading="lazy" decoding="async" />
+          </picture>
+          <figcaption>桌面 · 歌单与曲库列表</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="share" id="share">
+      <h2>导入即共享。公开推荐要另外打开。</h2>
+      <div class="ledger">
+        <div>
+          <h3>别人能看到的</h3>
+          <dl>
+            <dt>有封面的歌曲</dt>
+            <dd>可以被其他节点搜索和保存。客户端不提供关闭共享。</dd>
+            <dt>节点 ID 和可达地址</dt>
+            <dd>跨网发现时公开。不想被跨网找到，可以在设置里关掉，局域网发现仍保留。</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>默认不公开的</h3>
+          <dl>
+            <dt>「发现」里的公开推荐</dt>
+            <dd>默认关闭，可以逐首或批量授权。</dd>
+            <dt>歌名、搜索词和曲库清单</dt>
+            <dd>公共目录不存储这些内容。</dd>
+          </dl>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><b>没有账号</b><span>设备身份在本机生成并保存。</span></li>
+        <li><b>先查本机</b><span>输入时只搜自己的曲库，确认后才问社区。</span></li>
+        <li><b>保存才入库</b><span>远程试听走临时文件，不会悄悄写进曲库。</span></li>
+      </ul>
+    </section>
+
+    <section class="start" id="start">
+      <div class="start-head">
+        <h2>安装并开始使用。</h2>
+        <p>本机曲库、导入和播放免费使用。社区搜索可试用约 30 天，到期后在「设置 → 授权」输入激活码即可继续。</p>
+      </div>
+      <ul class="platforms">
+        <li data-os="mac">
+          <svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701z" /></svg>
+          <div class="os-name"><h3>macOS</h3><p>Apple 芯片</p></div>
+          <p class="os-how">打开 DMG，将 LibreSound 拖入「应用程序」。若系统提示无法打开，在「系统设置 → 隐私与安全性」中允许。<kbd>⌘F</kbd> 搜索社区。</p>
+          <a class="btn primary" href="https://github.com/librep2p/libresound/releases/latest/download/LibreSound-macOS.dmg">下载 macOS 版</a>
+        </li>
+        <li data-os="windows">
+          <svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 4.2 10.2 3v8.4H1zM11.4 2.8 23 1.2v10.2H11.4zM1 12.6h9.2V21L1 19.8zM11.4 12.6H23v10.2l-11.6-1.6z" /></svg>
+          <div class="os-name"><h3>Windows</h3><p>64 位系统</p></div>
+          <p class="os-how">下载后直接运行 LibreSound.exe。<kbd>Ctrl+F</kbd> 搜索社区。</p>
+          <a class="btn primary" href="https://github.com/librep2p/libresound/releases/latest/download/LibreSound.exe">下载 Windows 版</a>
+        </li>
+        <li data-os="android">
+          <svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.9 4.3a.7.7 0 0 1 1.2-.7l1.5 2.6a10.6 10.6 0 0 1 4.8 0l1.5-2.6a.7.7 0 0 1 1.2.7l-1.4 2.5A10.4 10.4 0 0 1 22.5 17h-21A10.4 10.4 0 0 1 8.3 6.8zM7.2 13.6a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2zm9.6 0a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2z" /></svg>
+          <div class="os-name"><h3>Android</h3><p>8.0 及以上，arm64</p></div>
+          <p class="os-how">安装 APK。若系统拦截，请允许来自此来源的应用。底栏进入搜索、下载和曲库，下载保存在应用私有目录。</p>
+          <a class="btn primary" href="https://github.com/librep2p/libresound/releases/latest/download/LibreSound-Android.apk">下载 Android 版</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top">
+      <img src="assets/libresound-icon.svg" width="28" height="28" alt="" />
+      <span>LibreSound</span>
+    </a>
+    <p>曲库留在参与者自己的设备上</p>
+    <a class="foot-link" href="https://github.com/librep2p/libresound/releases">所有版本</a>
+  </footer>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
