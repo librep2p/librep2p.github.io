@@ -97,3 +97,73 @@ new IntersectionObserver(([entry]) => {
   update();
 }).observe(hero);
 update();
+
+// 音乐服务演示：封面从电脑飞进手机。开关可以点，第一次滚到时自动播放一遍。
+const rig = document.querySelector(".rig");
+const songs = [...rig.querySelectorAll(".shelf li")];
+const guests = [...rig.querySelectorAll(".guest")].map((el) => ({
+  items: [...el.querySelectorAll("li")],
+  count: el.querySelector(".count"),
+}));
+let round = 0;
+
+function received(guest, n) {
+  guest.count.textContent = n ? `${n} 首` : "";
+}
+
+function fill(done) {
+  for (const guest of guests) {
+    guest.items.forEach((li) => li.classList.toggle("waiting", !done));
+    received(guest, done ? songs.length : 0);
+  }
+}
+
+function fly(from, to, delay, bend) {
+  const box = rig.getBoundingClientRect();
+  const a = from.getBoundingClientRect();
+  const b = to.getBoundingClientRect();
+  const img = from.cloneNode();
+  img.className = "fly";
+  img.style.width = img.style.height = `${a.width}px`;
+  rig.append(img);
+  const end = b.width / a.width;
+  const frames = Array.from({ length: 13 }, (_, i) => {
+    const t = i / 12;
+    const x = a.left + (b.left - a.left) * t - box.left;
+    const y = a.top + (b.top - a.top) * t - box.top - bend * 4 * t * (1 - t);
+    const scale = 1 + (end - 1) * t + 0.35 * Math.sin(Math.PI * t);
+    return { transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: i ? 1 : 0 };
+  });
+  const run = img.animate(frames, { duration: 950, delay, easing: "cubic-bezier(0.45, 0, 0.2, 1)", fill: "backwards" });
+  return run.finished.then(() => img.remove(), () => {});
+}
+
+async function setService(on) {
+  const mine = ++round;
+  rig.querySelectorAll(".fly").forEach((img) => img.remove());
+  rig.classList.toggle("on", on);
+  rig.classList.toggle("sending", on && !still.matches);
+  if (!on || still.matches) return fill(on);
+  fill(false);
+  const stacked = rig.clientWidth < 760;
+  const trips = songs.flatMap((song, i) => guests.map(async (guest, g) => {
+    const from = song.querySelector("img");
+    await fly(from, guest.items[i].querySelector("img"), i * 230 + g * 110, stacked ? 0 : rig.clientWidth * 0.07);
+    if (mine !== round) return;
+    guest.items[i].classList.remove("waiting");
+    received(guest, songs.length - guest.items.filter((li) => li.classList.contains("waiting")).length);
+  }));
+  await Promise.all(trips);
+  if (mine === round) rig.classList.remove("sending");
+}
+
+rig.querySelector(".service").addEventListener("click", () => setService(!rig.classList.contains("on")));
+fill(true);
+if (!still.matches) {
+  const seen = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    seen.disconnect();
+    if (!round) setService(true);
+  }, { threshold: 0.45 });
+  seen.observe(rig);
+}
