@@ -1,6 +1,6 @@
 @font-face {
   font-family: "LibreSound Display";
-  src: url("assets/fonts/noto-sans-sc-800.woff2") format("woff2");
+  src: url("assets/fonts/noto-sans-sc-800.woff2?v=3") format("woff2");
   font-weight: 700 900;
   font-display: swap;
 }
@@ -14,6 +14,7 @@
   --green: #1db954;
   --green-hi: #35d06c;
   --on-green: #04140a;
+  --on-green-muted: #0a331a;
   --cream: #fffdfa;
   --cream-ink: #212120;
   --cream-muted: #5b5850;
@@ -158,6 +159,8 @@ nav .nav-get:hover { background: #fff; color: var(--bg); }
   font-size: 1.09rem;
   line-height: 1.8;
 }
+.lead a { color: var(--ink); text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.lead a:hover { color: var(--green-hi); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .note {
   display: block;
@@ -228,6 +231,54 @@ nav .nav-get:hover { background: #fff; color: var(--bg); }
   box-shadow: 0 0 0 1px #3a3a3a, 0 0 0 7px #000, 0 0 0 8px #3a3a3a, 0 34px 60px 6px rgba(0, 0, 0, 0.7);
 }
 .shot-phone figcaption { margin-top: 20px; text-align: center; }
+
+/* 音乐服务：整块品牌绿，主角是客户端生成的那条链接 */
+.server {
+  margin-top: var(--section);
+  padding: var(--section) var(--gutter);
+  background: var(--green);
+  color: var(--on-green);
+}
+.server ::selection { background: var(--on-green); color: var(--green); }
+.server-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px 6vw;
+  align-items: end;
+}
+.server-head h2 { font-size: clamp(1.9rem, 4.4vw, 4rem); line-height: 1.16; letter-spacing: -0.03em; }
+.server-head p { max-width: 36rem; color: var(--on-green-muted); }
+.link {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  margin: clamp(36px, 5vw, 68px) calc(var(--gutter) * -1) 0;
+}
+.link > div { display: grid; grid-template-rows: auto 1fr; }
+.link dt {
+  padding: clamp(22px, 2.6vw, 38px) 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 clamp(1rem, 2.5vw, 2.4rem)/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.link > div:first-child > * { padding-left: var(--gutter); }
+.link > div:last-child > * { padding-right: var(--gutter); }
+.link > div:nth-child(2) dt { color: var(--green-hi); }
+.link > div:last-child dt { color: #f0c14a; }
+.link dd { width: 0; min-width: 100%; padding-top: 18px; padding-right: 28px; color: var(--on-green-muted); }
+.link dd b { display: block; color: var(--on-green); font-size: 1.1rem; font-weight: 600; }
+.server-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 5vw;
+  margin-top: clamp(40px, 5vw, 68px);
+  padding-top: 28px;
+  border-top: 2px solid var(--on-green);
+}
+.server-steps strong { display: block; margin-bottom: 6px; font-family: var(--display); font-size: 1.35rem; font-weight: 800; line-height: 1.4; }
+.server-steps span { color: var(--on-green-muted); }
+.server-note { margin-top: 32px; font-weight: 600; }
 
 /* 用法 */
 .how { padding-bottom: var(--section); }
@@ -337,7 +388,7 @@ footer .brand img { width: 28px; border-radius: 7px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 1000px) {
-  .screens-head, .how-grid { grid-template-columns: minmax(0, 1fr); }
+  .screens-head, .server-head, .how-grid { grid-template-columns: minmax(0, 1fr); }
   .how-grid { gap: 44px; }
   .platforms li { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 14px 20px; }
   .os-how { grid-column: 2 / -1; grid-row: 2; }
@@ -361,6 +412,12 @@ footer .brand img { width: 28px; border-radius: 7px; }
   .motion { right: 12px; bottom: 12px; }
   .stage { padding: 0; }
   .shot-phone { position: static; width: 62%; margin: 36px auto 0; }
+  .link { grid-template-columns: minmax(0, 1fr); margin-inline: 0; }
+  .link dt { margin-inline: calc(var(--gutter) * -1); padding: 16px var(--gutter); font-size: clamp(1rem, 5.2vw, 1.5rem); }
+  .link > div:first-child > dd, .link > div:last-child > dd { padding-inline: 0; }
+  .link dd { width: auto; min-width: 0; padding: 14px 0 26px; }
+  .link > div:last-child dd { padding-bottom: 0; }
+  .server-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .ledger, .facts { grid-template-columns: minmax(0, 1fr); }
   .facts { gap: 20px; }
   .platforms li { grid-template-columns: 36px minmax(0, 1fr); }

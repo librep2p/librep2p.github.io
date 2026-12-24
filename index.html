@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LibreSound - 去中心化音乐播放器，支持 macOS、Windows、Android</title>
-  <meta name="description" content="LibreSound 是去中心化（P2P）音乐社区的原生客户端，支持 macOS、Windows 和 Android。本地音乐导入即可播放，曲目默认共享，社区里的人搜到后可以试听和保存。没有账号，也没有中心曲库。" />
+  <meta name="description" content="LibreSound 是去中心化（P2P）音乐社区的原生客户端，支持 macOS、Windows 和 Android。本地音乐导入即可播放，曲目默认共享，社区里的人搜到后可以试听和保存。每个客户端都能开启音乐服务，用一个链接把歌曲传给另一台设备。没有账号，也没有中心曲库。" />
   <meta name="robots" content="max-image-preview:large" />
   <meta name="theme-color" content="#090909" />
   <link rel="canonical" href="https://librep2p.github.io/" />
@@ -39,6 +39,11 @@
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "macOS, Windows, Android 8.0+",
         "inLanguage": "zh-CN",
+        "featureList": [
+          "本地音乐导入与播放",
+          "去中心化社区搜索、试听和保存",
+          "客户端可作为音乐服务器，通过链接向另一台 LibreSound 提供已共享的歌曲"
+        ],
         "image": "https://librep2p.github.io/assets/og.jpg",
         "screenshot": [
           "https://librep2p.github.io/assets/screenshots/desktop-discover.jpg",
@@ -52,8 +57,8 @@
   </script>
   <link rel="icon" href="assets/libresound-icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="preload" href="assets/fonts/noto-sans-sc-800.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="preload" href="assets/fonts/noto-sans-sc-800.woff2?v=3" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -64,6 +69,7 @@
     </a>
     <nav aria-label="页面导航">
       <a href="#screens">界面</a>
+      <a class="nav-wide" href="#server">音乐服务</a>
       <a class="nav-wide" href="#how">怎么用</a>
       <a href="#share">共享</a>
       <a class="nav-get" href="#start">下载</a>
@@ -74,7 +80,7 @@
     <section class="hero" id="top">
       <div class="hero-copy">
         <h1>曲库留在自己的设备上，<br class="hero-break" />社区里的人<wbr />可以直接搜到。</h1>
-        <p class="lead">LibreSound 是去中心化音乐社区的原生客户端。导入本地音乐后就能听；导入的曲目默认共享。别人搜到后可以试听和保存。没有账号，也没有中心曲库。</p>
+        <p class="lead">LibreSound 是去中心化音乐社区的原生客户端。导入本地音乐后就能听；导入的曲目默认共享。别人搜到后可以试听和保存。每个客户端还能<a href="#server">当音乐服务器用</a>。没有账号，也没有中心曲库。</p>
         <div class="hero-actions">
           <a class="btn primary" href="#start">下载安装包</a>
           <a class="btn ghost" href="#how">了解如何使用</a>
@@ -125,6 +131,33 @@
           <figcaption>手机 · 正在播放</figcaption>
         </figure>
       </div>
+    </section>
+
+    <section class="server" id="server">
+      <div class="server-head">
+        <h2>打开一个开关，<wbr />客户端就是<wbr />音乐服务器。</h2>
+        <p>电脑和手机都可以。开启音乐服务后，LibreSound 会生成一个链接；同一网络里的另一台 LibreSound 粘贴它，就能把已共享的歌曲整批导入，封面和歌词一起带过去。不用另外架设服务器，也不用先传到网盘。</p>
+      </div>
+      <dl class="link" aria-label="音乐服务链接示例">
+        <div>
+          <dt translate="no">http://192.168.1.8:17890</dt>
+          <dd><b>你的设备</b>歌曲直接从这台电脑或手机传过去。</dd>
+        </div>
+        <div>
+          <dt translate="no">/libresound/v1</dt>
+          <dd><b>已共享的歌曲</b>没有封面的歌不会共享，也不会出现在这里。</dd>
+        </div>
+        <div>
+          <dt translate="no">?token=7c1e…b94a</dt>
+          <dd><b>访问口令</b>没有口令就打不开，只发给你信任的设备。</dd>
+        </div>
+      </dl>
+      <ol class="server-steps">
+        <li><strong>开启</strong><span>在「设置 → 链接」点「开启音乐服务」。默认关闭，随时可以关掉。</span></li>
+        <li><strong>复制</strong><span>把生成的链接发给另一台设备，传歌时保持客户端运行。</span></li>
+        <li><strong>导入</strong><span>对方在「从链接导入」里粘贴。曲库里已有的歌不会重复保存。</span></li>
+      </ol>
+      <p class="server-note">音乐服务免费使用，不需要激活码。</p>
     </section>
 
     <section class="how" id="how">
