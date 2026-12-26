@@ -1,7 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://librep2p.github.io/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <image:image>
+      <image:loc>https://librep2p.github.io/assets/og.jpg</image:loc>
+      <image:title>LibreSound</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://librep2p.github.io/assets/screenshots/desktop-discover.jpg</image:loc>
+      <image:title>LibreSound 桌面端发现页</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://librep2p.github.io/assets/screenshots/desktop-library.jpg</image:loc>
+      <image:title>LibreSound 桌面端歌单与曲库</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://librep2p.github.io/assets/screenshots/mobile-search.jpg</image:loc>
+      <image:title>LibreSound Android 正在播放</image:title>
+    </image:image>
   </url>
 </urlset>

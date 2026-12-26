@@ -5,30 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LibreSound - 去中心化音乐播放器，支持 macOS、Windows、Android</title>
   <meta name="description" content="LibreSound 是去中心化（P2P）音乐社区的原生客户端，支持 macOS、Windows 和 Android。本地音乐导入即可播放，曲目默认共享，社区里的人搜到后可以试听和保存。电脑还能当音乐服务器，用一个链接把歌曲传给手机或另一台电脑。没有账号，也没有中心曲库。" />
-  <meta name="robots" content="max-image-preview:large" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#090909" />
+  <meta name="application-name" content="LibreSound" />
+  <meta name="google-site-verification" content="g3cb7r5wpN-GreSmwt75GF8R6BhLwOWcYywJb7G73Y0" />
   <link rel="canonical" href="https://librep2p.github.io/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://librep2p.github.io/" />
+  <link rel="alternate" hreflang="x-default" href="https://librep2p.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LibreSound" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:url" content="https://librep2p.github.io/" />
-  <meta property="og:title" content="LibreSound · 曲库留在自己的设备上" />
-  <meta property="og:description" content="去中心化音乐社区的原生客户端。没有账号，也没有中心曲库。支持 macOS、Windows 和 Android。" />
+  <meta property="og:title" content="LibreSound - 去中心化音乐播放器，支持 macOS、Windows、Android" />
+  <meta property="og:description" content="去中心化音乐社区的原生客户端。本地音乐导入即可播放，曲目默认共享。没有账号，也没有中心曲库。支持 macOS、Windows 和 Android。" />
   <meta property="og:image" content="https://librep2p.github.io/assets/og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="LibreSound 的唱片音符标志，立在一排彩色节拍柱上。" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LibreSound - 去中心化音乐播放器，支持 macOS、Windows、Android" />
+  <meta name="twitter:description" content="去中心化音乐社区的原生客户端。本地音乐导入即可播放，曲目默认共享。没有账号，也没有中心曲库。支持 macOS、Windows 和 Android。" />
+  <meta name="twitter:image" content="https://librep2p.github.io/assets/og.jpg" />
+  <meta name="twitter:image:alt" content="LibreSound 的唱片音符标志，立在一排彩色节拍柱上。" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://librep2p.github.io/#org",
+        "name": "LibreSound",
+        "url": "https://librep2p.github.io/",
+        "logo": "https://librep2p.github.io/assets/apple-touch-icon.png"
+      },
+      {
         "@type": "WebSite",
         "@id": "https://librep2p.github.io/#website",
         "url": "https://librep2p.github.io/",
         "name": "LibreSound",
-        "inLanguage": "zh-CN"
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://librep2p.github.io/#org" }
       },
       {
         "@type": "SoftwareApplication",
@@ -39,6 +56,7 @@
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "macOS, Windows, Android 8.0+",
         "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://librep2p.github.io/#org" },
         "featureList": [
           "本地音乐导入与播放",
           "去中心化社区搜索、试听和保存",
@@ -50,7 +68,60 @@
           "https://librep2p.github.io/assets/screenshots/desktop-library.jpg",
           "https://librep2p.github.io/assets/screenshots/mobile-search.jpg"
         ],
-        "downloadUrl": "https://github.com/librep2p/librep2p.github.io/releases/latest"
+        "downloadUrl": "https://github.com/librep2p/librep2p.github.io/releases/latest",
+        "installUrl": [
+          "https://github.com/librep2p/librep2p.github.io/releases/latest/download/LibreSound-macOS.dmg",
+          "https://github.com/librep2p/librep2p.github.io/releases/latest/download/LibreSound.exe",
+          "https://github.com/librep2p/librep2p.github.io/releases/latest/download/LibreSound-Android.apk"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://librep2p.github.io/#faq",
+        "url": "https://librep2p.github.io/#faq",
+        "inLanguage": "zh-CN",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "LibreSound 是什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LibreSound 是去中心化音乐社区的原生客户端。曲库留在自己的设备上，没有账号，也没有中心曲库。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "支持哪些系统？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "桌面端支持 macOS（Apple 芯片）和 Windows 64 位。手机端支持 Android 8.0 及以上的 64 位设备。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "需要注册账号吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不需要。设备身份在本机生成并保存。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "手机能当音乐服务器吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不能。电脑可以开启音乐服务并生成带口令的链接；手机只从链接导入歌曲。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "本机播放和社区搜索有什么区别？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "本机曲库、导入和播放免费使用。社区搜索可试用约 30 天，到期后在设置里输入激活码即可继续。"
+            }
+          }
+        ]
       }
     ]
   }
@@ -58,7 +129,7 @@
   <link rel="icon" href="assets/libresound-icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preload" href="assets/fonts/noto-sans-sc-800.woff2?v=4" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -79,7 +150,7 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-copy">
-        <h1>曲库留在自己的设备上，<br class="hero-break" />社区里的人<wbr />可以直接搜到。</h1>
+        <h1>LibreSound：曲库留在自己的设备上，<br class="hero-break" />社区里的人<wbr />可以直接搜到。</h1>
         <p class="lead">LibreSound 是去中心化音乐社区的原生客户端。导入本地音乐后就能听；导入的曲目默认共享。别人搜到后可以试听和保存。你的电脑还能<a href="#server">当音乐服务器用</a>。没有账号，也没有中心曲库。</p>
         <div class="hero-actions">
           <a class="btn primary" href="#start">下载安装包</a>
@@ -119,7 +190,7 @@
         <figure class="shot shot-desktop">
           <picture>
             <source srcset="assets/screenshots/desktop-discover.webp?v=2" type="image/webp" />
-            <img src="assets/screenshots/desktop-discover.jpg?v=2" width="2000" height="1252" alt="LibreSound 桌面端发现页：推荐歌曲、曲库里的歌手，底部是播放条和彩色节拍柱。" decoding="async" />
+            <img src="assets/screenshots/desktop-discover.jpg?v=2" width="2000" height="1252" alt="LibreSound 桌面端发现页：推荐歌曲、曲库里的歌手，底部是播放条和彩色节拍柱。" fetchpriority="high" decoding="async" />
           </picture>
           <figcaption>桌面 · 发现。图中曲目与封面均为示例。</figcaption>
         </figure>
@@ -254,6 +325,32 @@
         <li><b>先查本机</b><span>输入时只搜自己的曲库，确认后才问社区。</span></li>
         <li><b>保存才入库</b><span>远程试听走临时文件，不会悄悄写进曲库。</span></li>
       </ul>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2>下载前，先把这几件事说清楚。</h2>
+      <div class="faq-list">
+        <details>
+          <summary>LibreSound 是什么？</summary>
+          <p>LibreSound 是去中心化音乐社区的原生客户端。曲库留在自己的设备上，没有账号，也没有中心曲库。</p>
+        </details>
+        <details>
+          <summary>支持哪些系统？</summary>
+          <p>桌面端支持 macOS（Apple 芯片）和 Windows 64 位。手机端支持 Android 8.0 及以上的 64 位设备。</p>
+        </details>
+        <details>
+          <summary>需要注册账号吗？</summary>
+          <p>不需要。设备身份在本机生成并保存。</p>
+        </details>
+        <details>
+          <summary>手机能当音乐服务器吗？</summary>
+          <p>不能。电脑可以开启音乐服务并生成带口令的链接；手机只从链接导入歌曲。</p>
+        </details>
+        <details>
+          <summary>本机播放和社区搜索有什么区别？</summary>
+          <p>本机曲库、导入和播放免费使用。社区搜索可试用约 30 天，到期后在设置里输入激活码即可继续。</p>
+        </details>
+      </div>
     </section>
 
     <section class="start" id="start">
