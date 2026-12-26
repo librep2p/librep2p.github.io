@@ -1,0 +1,33 @@
+# 由私有仓库的 scripts/publish-packages.sh 放进公开仓库 packages 分支，推送后更新 Releases。
+name: Release
+
+on:
+  push:
+    branches: [packages]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(cat VERSION)
+          tag="v$version"
+          files=(LibreSound-macOS.dmg LibreSound.exe LibreSound-Android.apk)
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" --clobber "${files[@]}"
+          else
+            gh release create "$tag" --target main --latest \
+              --title "LibreSound $version" \
+              --notes "macOS（Apple 芯片）、Windows（64 位）、Android 8.0+（arm64）安装包。" \
+              "${files[@]}"
+          fi
