@@ -129,7 +129,7 @@
   <link rel="icon" href="assets/libresound-icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preload" href="assets/fonts/noto-sans-sc-800.woff2?v=4" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -184,22 +184,26 @@
     <section class="screens" id="screens">
       <div class="screens-head">
         <h2>深色界面，听歌和找歌<wbr />在同一套客户端里。</h2>
-        <p>桌面端负责发现、曲库和播放；手机端用搜索与下载把社区里的歌收进自己的目录。</p>
+        <p>在电脑上浏览曲库和歌手，在手机上搜索、试听和保存歌曲。点击实机截图可查看大图。</p>
       </div>
       <div class="stage">
         <figure class="shot shot-desktop">
-          <picture>
-            <source srcset="assets/screenshots/desktop-discover.webp?v=2" type="image/webp" />
-            <img src="assets/screenshots/desktop-discover.jpg?v=2" width="2000" height="1252" alt="LibreSound 桌面端发现页：推荐歌曲、曲库里的歌手，底部是播放条和彩色节拍柱。" fetchpriority="high" decoding="async" />
-          </picture>
-          <figcaption>桌面 · 发现。图中曲目与封面均为示例。</figcaption>
+          <a href="assets/screenshots/desktop-discover.jpg?v=3" aria-label="查看 macOS 发现页大图">
+            <picture>
+              <source srcset="assets/screenshots/desktop-discover.webp?v=3" type="image/webp" />
+              <img src="assets/screenshots/desktop-discover.jpg?v=3" width="2000" height="1251" alt="LibreSound 发现页中的《今天情人节》、曲库歌手和底部播放条。" fetchpriority="high" decoding="async" />
+            </picture>
+          </a>
+          <figcaption>macOS · 发现</figcaption>
         </figure>
         <figure class="shot shot-phone">
-          <picture>
-            <source srcset="assets/screenshots/mobile-search.webp?v=2" type="image/webp" />
-            <img src="assets/screenshots/mobile-search.jpg?v=2" width="720" height="1584" alt="LibreSound Android 正在播放界面，含歌词入口与播放控制。" loading="lazy" decoding="async" />
-          </picture>
-          <figcaption>手机 · 正在播放</figcaption>
+          <a href="assets/screenshots/mobile-search.jpg?v=3" aria-label="查看 Android 播放页大图">
+            <picture>
+              <source srcset="assets/screenshots/mobile-search.webp?v=3" type="image/webp" />
+              <img src="assets/screenshots/mobile-search.jpg?v=3" width="720" height="1584" alt="LibreSound 正在播放梁咏琪的《短发》，下方可调节播放进度和音量。" loading="lazy" decoding="async" />
+            </picture>
+          </a>
+          <figcaption>Android · 正在播放</figcaption>
         </figure>
       </div>
     </section>
@@ -236,13 +240,13 @@
               <div class="shelf" aria-hidden="true">
                 <p>已共享的歌曲</p>
                 <ul>
-              <li><img src="assets/covers/yehang.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /></li>
-              <li><img src="assets/covers/yuanfang.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /></li>
-              <li><img src="assets/covers/yuhou.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /></li>
-              <li><img src="assets/covers/shangu.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /></li>
-              <li><img src="assets/covers/chenguang.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /></li>
-              <li><img src="assets/covers/mobanche.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /></li>
-              <li><img src="assets/covers/yizhandeng.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /></li>
+                  <li><img src="assets/covers/weidao.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /></li>
+                  <li><img src="assets/covers/kusha.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /></li>
+                  <li><img src="assets/covers/weiyi.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /></li>
+                  <li><img src="assets/covers/qiuniao.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /></li>
+                  <li><img src="assets/covers/huijia.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /></li>
+                  <li><img src="assets/covers/zaiwoshengmingli.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /></li>
+                  <li><img src="assets/covers/chenglideyueguang.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /></li>
                 </ul>
               </div>
             </div>
@@ -252,17 +256,17 @@
             <div class="screen">
               <p class="guest-head">从链接导入<span class="count">7 首</span></p>
               <ul class="rows">
-              <li><img src="assets/covers/yehang.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /><span><b>夜航</b><i>夜航船</i></span></li>
-              <li><img src="assets/covers/yuanfang.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /><span><b>远方来信</b><i>南岸</i></span></li>
-              <li><img src="assets/covers/yuhou.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /><span><b>雨后街道</b><i>旧车站</i></span></li>
-              <li><img src="assets/covers/shangu.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /><span><b>山谷回声</b><i>山雀</i></span></li>
-              <li><img src="assets/covers/chenguang.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /><span><b>晨光</b><i>白鹭洲</i></span></li>
-              <li class="more">另外 2 首</li>
+                <li><img src="assets/covers/weidao.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /><span><b>味道</b><i>辛晓琪</i></span></li>
+                <li><img src="assets/covers/kusha.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /><span><b>哭砂</b><i>黄莺莺</i></span></li>
+                <li><img src="assets/covers/weiyi.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /><span><b>唯一</b><i>王力宏</i></span></li>
+                <li><img src="assets/covers/qiuniao.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /><span><b>囚鸟</b><i>彭羚</i></span></li>
+                <li><img src="assets/covers/huijia.webp" width="242" height="242" alt="" loading="lazy" decoding="async" /><span><b>回家</b><i>顺子</i></span></li>
+                <li class="more">另外 2 首</li>
               </ul>
             </div>
           </div>
         </div>
-        <figcaption>点电脑上的按钮试试。界面为示意，曲目与封面均为示例。</figcaption>
+        <figcaption>点击电脑上的开关，演示如何把歌曲传到手机。封面取自上方的发现页截图。</figcaption>
       </figure>
 
     </section>
@@ -289,11 +293,13 @@
           </li>
         </ol>
         <figure class="shot">
-          <picture>
-            <source srcset="assets/screenshots/desktop-library.webp?v=2" type="image/webp" />
-            <img src="assets/screenshots/desktop-library.jpg?v=2" width="1600" height="1002" alt="LibreSound 桌面端歌单，列出曲目、专辑、音质与时长。" loading="lazy" decoding="async" />
-          </picture>
-          <figcaption>桌面 · 歌单与曲库列表</figcaption>
+          <a href="assets/screenshots/desktop-library.jpg?v=3" aria-label="查看 macOS 歌单大图">
+            <picture>
+              <source srcset="assets/screenshots/desktop-library.webp?v=3" type="image/webp" />
+              <img src="assets/screenshots/desktop-library.jpg?v=3" width="1600" height="1001" alt="LibreSound 歌单「好听的」列出了七首歌的专辑、音质和时长。" loading="lazy" decoding="async" />
+            </picture>
+          </a>
+          <figcaption>macOS · 歌单与曲库列表</figcaption>
         </figure>
       </div>
     </section>
@@ -389,6 +395,6 @@
     <p>曲库留在参与者自己的设备上</p>
     <a class="foot-link" href="https://github.com/librep2p/librep2p.github.io/releases">所有版本</a>
   </footer>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

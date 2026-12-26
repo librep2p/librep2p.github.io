@@ -146,15 +146,20 @@ async function setService(on) {
   if (!on || still.matches) return fill(on);
   fill(false);
   const stacked = rig.clientWidth < 760;
-  const trips = songs.flatMap((song, i) => guests.map(async (guest, g) => {
-    const from = song.querySelector("img");
-    await fly(from, guest.items[i].querySelector("img"), i * 230 + g * 110, stacked ? 0 : rig.clientWidth * 0.07);
+  // 手机只展示前五张封面，汇总行没有可接收动画的图片。
+  const trips = guests.flatMap((guest, g) => guest.items.map(async (item, i) => {
+    const to = item.querySelector("img");
+    if (!to) return;
+    const from = songs[i].querySelector("img");
+    await fly(from, to, i * 230 + g * 110, stacked ? 0 : rig.clientWidth * 0.07);
     if (mine !== round) return;
-    guest.items[i].classList.remove("waiting");
-    received(guest, songs.length - guest.items.filter((li) => li.classList.contains("waiting")).length);
+    item.classList.remove("waiting");
+    received(guest, guest.items.filter((li) => !li.classList.contains("waiting")).length);
   }));
   await Promise.all(trips);
-  if (mine === round) rig.classList.remove("sending");
+  if (mine !== round) return;
+  fill(true);
+  rig.classList.remove("sending");
 }
 
 rig.querySelector(".service").addEventListener("click", () => setService(!rig.classList.contains("on")));

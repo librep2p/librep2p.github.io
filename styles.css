@@ -207,10 +207,11 @@ nav .nav-get:hover { background: #fff; color: var(--bg); }
 .screens, .how, .start { padding: var(--section) var(--gutter) 0; }
 
 /* 截图 */
+.shot a { display: block; cursor: zoom-in; border-radius: clamp(8px, 1vw, 14px); }
 .shot picture {
   display: block;
   overflow: hidden;
-  border-radius: clamp(8px, 1vw, 14px);
+  border-radius: inherit;
   background: #000;
   box-shadow: 0 0 0 1px var(--line), 0 30px 60px rgba(0, 0, 0, 0.5);
 }
@@ -223,13 +224,17 @@ nav .nav-get:hover { background: #fff; color: var(--bg); }
   margin-bottom: clamp(32px, 4.5vw, 60px);
 }
 .screens-head p, .start-head p { color: var(--muted); max-width: 34rem; }
-.stage { position: relative; padding-right: 10%; }
-.shot-phone { position: absolute; right: 0; bottom: 0; width: 20%; }
+.stage {
+  display: grid;
+  /* 按两张实机截图的宽高比等高排列，完整展示桌面端播放条。 */
+  grid-template-columns: minmax(0, 3.52fr) minmax(0, 1fr);
+  gap: clamp(28px, 3vw, 48px);
+}
+.shot-phone a { border-radius: clamp(14px, 1.9vw, 26px); }
 .shot-phone picture {
-  border-radius: clamp(14px, 1.9vw, 26px);
   box-shadow: 0 0 0 1px #3a3a3a, 0 0 0 7px #000, 0 0 0 8px #3a3a3a, 0 34px 60px 6px rgba(0, 0, 0, 0.7);
 }
-.shot-phone figcaption { margin-top: 20px; text-align: center; }
+.shot-phone figcaption { text-align: center; }
 
 /* 音乐服务：电脑是广播台，标志里的唱片纹路向外扩散，封面飞进旁边的设备 */
 .server {
@@ -577,8 +582,8 @@ footer .brand img { width: 28px; border-radius: 7px; }
   .lead { font-size: 1rem; margin-bottom: 26px; }
   .note { height: 290px; margin: 0 auto 28px; }
   .motion { right: 12px; bottom: 12px; }
-  .stage { padding: 0; }
-  .shot-phone { position: static; width: 62%; margin: 36px auto 0; }
+  .stage { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .shot-phone { width: min(70%, 310px); margin: 0 auto; }
   .ledger, .facts { grid-template-columns: minmax(0, 1fr); }
   .facts { gap: 20px; }
   .platforms li { grid-template-columns: 36px minmax(0, 1fr); }
