@@ -11,6 +11,15 @@ if (mine) {
   mine.parentElement.classList.add("matched");
 }
 
+// 缩略图与大图共用原始分辨率，打开时复用浏览器已加载的格式。
+for (const image of document.querySelectorAll(".shot a img")) {
+  const useLoadedImage = () => {
+    if (image.naturalWidth && image.currentSrc) image.closest("a").href = image.currentSrc;
+  };
+  image.addEventListener("load", useLoadedImage);
+  if (image.complete) useLoadedImage();
+}
+
 // 首屏节拍柱：数量与配色和客户端播放条一致（apps/beat_bars.rs）。
 const COUNT = 28;
 const COLORS = [[29, 185, 84], [61, 220, 151], [53, 194, 255], [240, 193, 74], [255, 107, 74], [212, 107, 255]];
